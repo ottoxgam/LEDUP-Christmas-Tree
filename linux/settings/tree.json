@@ -1,0 +1,152 @@
+{
+ "_note": "Packet table for a LEDUP Christmas tree. `power` and `modes` are the 36 packets published in the ESPHome sketch https://github.com/ottoxgam/LEDUP-Christmas-Tree (ledup_bridge.yaml): each value is one advertisement as 20 bytes of hex, i.e. the sketch's 23-byte packet without the 3 flag bytes 02 01 02 (btmgmt adds the flags itself with -g). Six variants per code: published style sends the next one on every command because the tree ignores a repeat of the last packet it saw. They are the 'published' style, a fallback. The default style is 'phone': the 16-byte plaintext the stock iPhone app sends, built from `commands` below with the `ident` bytes. Edit this file, not the code.",
+ "source": "github.com/ottoxgam/LEDUP-Christmas-Tree ledup_bridge.yaml (captured packets; data only)",
+ "style": "phone",
+ "_style_note": "'phone' (default): every send is built from `commands` in the stock iPhone app's plaintext style over the Android transport. 'published': the 36 packets (power and five modes only; any other command goes out as a published-style raw packet).",
+ "ident": "000000",
+ "_ident_note": "The 3 ident bytes of phone style: 000000 on the iPhone that was listened to, ffffff in the published Android captures. Yours may differ: see docs/MAPPING-YOUR-TREE.md.",
+ "instance": 1,
+ "hold_seconds": 3,
+ "power": [
+  "13fff0ff6db643645d16fb6d1a52f6a8aeb41ce4",
+  "13fff0ff6db643645d16fb6d1a50f6a8aeb686d1",
+  "13fff0ff6db643645d16fb6d1a23f6a8aec7b7bb",
+  "13fff0ff6db643645d16fb6d1a59f6a8aeb91578",
+  "13fff0ff6db643645d16fb6d1a56f6a8aeb0288f",
+  "13fff0ff6db643645d16fb6d1a5ff6a8aebb9f60"
+ ],
+ "modes": {
+  "steady-ww": [
+   "13fff0ff6db643645d16fb6d1aa9f6aeaea795c8",
+   "13fff0ff6db643645d16fb6d1ab5f6aeaeab89c1",
+   "13fff0ff6db643645d16fb6d1ab8f6aeaeb48b55",
+   "13fff0ff6db643645d16fb6d1aacf6aeaea07e9a",
+   "13fff0ff6db643645d16fb6d1aabf6aeaea50ffd",
+   "13fff0ff6db643645d16fb6d1aadf6aeaea3a1a3"
+  ],
+  "steady-mlt": [
+   "13fff0ff6db643645d16fb6d1ae2f6abaeba82bc",
+   "13fff0ff6db643645d16fb6d1af3f6abaed57798",
+   "13fff0ff6db643645d16fb6d1aedf6abaecb70b4",
+   "13fff0ff6db643645d16fb6d1aeff6abaec9ea81",
+   "13fff0ff6db643645d16fb6d1ae4f6abaec0c75b",
+   "13fff0ff6db643645d16fb6d1aeaf6abaec26d19"
+  ],
+  "twinkle-ww": [
+   "13fff0ff6db643645d16fb6d1a06f6b4aeee8761",
+   "13fff0ff6db643645d16fb6d1a0bf6b4aef5a1b3",
+   "13fff0ff6db643645d16fb6d1a13f6b4aefd89d1",
+   "13fff0ff6db643645d16fb6d1a00f6b4aeec0d79",
+   "13fff0ff6db643645d16fb6d1a04f6b4aee83912",
+   "13fff0ff6db643645d16fb6d1a3cf6b4aee08010"
+  ],
+  "slow-fade-ww": [
+   "13fff0ff6db643645d16fb6d1a31f6a1aefa076f",
+   "13fff0ff6db643645d16fb6d1a21f6a1aeeac6cb",
+   "13fff0ff6db643645d16fb6d1a27f6a1aef4a109",
+   "13fff0ff6db643645d16fb6d1a25f6a1aef63b3c",
+   "13fff0ff6db643645d16fb6d1a29f6a1aef22f0d",
+   "13fff0ff6db643645d16fb6d1a5df6a1aeee21ef"
+  ],
+  "slow-fade-mlt": [
+   "13fff0ff6db643645d16fb6d1a4af6acaeeae6d2",
+   "13fff0ff6db643645d16fb6d1a44f6acaee84c90",
+   "13fff0ff6db643645d16fb6d1a57f6acaef9c838",
+   "13fff0ff6db643645d16fb6d1a47f6acaee9099c",
+   "13fff0ff6db643645d16fb6d1a4cf6acaef0a556",
+   "13fff0ff6db643645d16fb6d1a43f6acaeed3df7"
+  ]
+ },
+ "commands": {
+  "power": {
+   "cmd": "10",
+   "label": "Power",
+   "group": "power",
+   "hint": "Toggle. The tree never answers, so on/off is a guess."
+  },
+  "steady-ww": {
+   "cmd": "16",
+   "label": "Steady warm white",
+   "group": "main"
+  },
+  "steady-mlt": {
+   "cmd": "13",
+   "label": "Steady multicolor",
+   "group": "main"
+  },
+  "twinkle-ww": {
+   "cmd": "0c",
+   "label": "Twinkle warm white",
+   "group": "main"
+  },
+  "slow-fade-ww": {
+   "cmd": "19",
+   "label": "Slow fade warm white",
+   "group": "main"
+  },
+  "slow-fade-mlt": {
+   "cmd": "14",
+   "label": "Slow fade multicolor",
+   "group": "main"
+  },
+  "slow-color-variable": {
+   "cmd": "0a",
+   "label": "Slow color variable",
+   "group": "color"
+  },
+  "fast-flip": {
+   "cmd": "18",
+   "label": "Fast flip",
+   "group": "color",
+   "confirmed": "worked from here in phone style; ignored in published style"
+  },
+  "slow-flip": {
+   "cmd": "06",
+   "label": "Slow flip",
+   "group": "color",
+   "confirmed": "worked from here in phone style; ignored in published style"
+  },
+  "slow-fade-colors": {
+   "cmd": "07",
+   "label": "Slow fade colors",
+   "group": "color"
+  },
+  "demo": {
+   "cmd": "aa",
+   "label": "Demo",
+   "group": "extras"
+  },
+  "dimmer": {
+   "cmd": "11",
+   "label": "Dimmer",
+   "group": "extras",
+   "hint": "Only a faint flash on the tree this was built with, the same as the stock app: that model appears not to dim.",
+   "confirmed": "the stock app's Dimmer button also does nothing visible on that tree"
+  },
+  "timer": {
+   "cmd": "0e",
+   "label": "Timer",
+   "group": "extras",
+   "hint": "The tree flashes faintly; the stock timer's hours are not mapped. A timer command may switch the tree off later."
+  }
+ },
+ "groups": [
+  {
+   "code": "main",
+   "label": "Modes"
+  },
+  {
+   "code": "color",
+   "label": "Color modes"
+  },
+  {
+   "code": "extras",
+   "label": "Extras"
+  }
+ ],
+ "_commands_note": "Command bytes in hex as the stock iPhone app sends them (heard with tree_listen.py). Every key except `power` becomes a button in its group; add \"unconfirmed\": true to show a tag until you have seen the tree do it; \"hint\" is the small line under the label. Your model may use different numbers: map them first (docs/MAPPING-YOUR-TREE.md).",
+ "app": {
+  "_note": "Web app only (bin/tree_app.py); tree.py ignores this.",
+  "port": 8772
+ }
+}
