@@ -88,10 +88,12 @@ iPhone form, whole advertisement: 02 01 1a 1b 03 f9 08 49 89 64 23 87 3f 6e a3 b
 * **Published Android captures:** `B = A - K(command) mod 256`, with K = `01` (power), `57` (steady warm white), `bf` (steady multicolor), `07`
   (twinkle warm white), `2c` (slow fade warm white), `47` (slow fade multicolor). The rule behind those six numbers is not known, so this only helps
   for those six commands.
-* **iPhone:** `01` for every button except Dimmer. Dimmer packets carried higher values that went up by one per Dimmer press (single values
-  `0x24` and `0x36` were seen after repeated presses). In one listening session B went from `01` to `02` after the second Timer press and
-  stayed `02` on the command after it; after the app was restarted it was `01` again with A back at `02`. So B looks like state the app carries
-  (a Dimmer step, or a Timer step), not a constant. This is not confirmed.
+* **iPhone:** `01` for every button except Dimmer. A Dimmer packet carries a count of Dimmer presses: six presses in a row in a freshly
+  started app were heard as A `02` to `07` with B `01` to `06`, one higher each press, and after many earlier presses and holds single
+  Dimmer packets carried `0x24` and `0x36`. Separately, in one listening session B went from `01` to `02` after a second Timer press and
+  stayed `02` on the command after it; after the app was restarted it was `01` again with A back at `02`. So B looks like state the app
+  carries (a Dimmer press count, a Timer step), not a constant. What the tree does with it is not known: on the tree these notes come
+  from, the Dimmer has no visible effect at any count.
 
 ### CRC
 
