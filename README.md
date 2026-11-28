@@ -28,7 +28,7 @@ python3 bin/ledup_codec.py                 # self-test: decodes the 36 published
 python3 bin/tree.py --dry-run power        # shows what would be sent
 ```
 
-The new tools were built and checked against one tree and one iPhone. Other models may differ; that is what the mapping guide is for.
+The new tools were built and checked against one tree and one iPhone. As packaged here, from a fresh clone on a Linux laptop with BlueZ, a send from each part (the command line, the web app and the Lab) changed that tree's mode, and the listener ran. Other models may differ; that is what the mapping guide is for.
 
 ## Licences
 

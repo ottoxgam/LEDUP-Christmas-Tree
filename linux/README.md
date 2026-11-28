@@ -138,7 +138,7 @@ for t in tests/test_*.py; do python3 "$t"; done
 python3 bin/ledup_codec.py          # codec self-test
 ```
 
-The tests stub Bluetooth, sudo and time; they never touch hardware and keep state in a temp folder.
+The tests stub Bluetooth, sudo and time; they never touch hardware and keep state in a temp folder. Separately, this folder was run from a fresh clone against a real tree (November 2026): `tree.py mode ...`, the web app's mode button and a Lab send each changed the tree's mode.
 
 ## Settings
 
