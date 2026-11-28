@@ -1,0 +1,7 @@
+# One-shot unit run every minute by tree-schedule.timer. Sends nothing unless the app's schedule is enabled.
+[Unit]
+Description=LEDUP Christmas tree daily ON/OFF check
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 -B %h/LEDUP-Christmas-Tree/linux/bin/tree_schedule.py tick

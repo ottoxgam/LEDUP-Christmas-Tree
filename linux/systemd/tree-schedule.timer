@@ -1,0 +1,11 @@
+# Install next to tree-schedule.service in ~/.config/systemd/user/, then:
+#   systemctl --user enable --now tree-schedule.timer
+[Unit]
+Description=LEDUP Christmas tree schedule, every minute
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

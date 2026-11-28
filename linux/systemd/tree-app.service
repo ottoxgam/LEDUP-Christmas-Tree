@@ -1,0 +1,14 @@
+# User unit for the web app. Copy to ~/.config/systemd/user/, fix the path to where you cloned this repo, then:
+#   systemctl --user daemon-reload && systemctl --user enable --now tree-app.service
+# %h is your home folder. The app listens on loopback only; see linux/README.md before exposing it.
+# Sending needs root for btmgmt: see "Permissions" in linux/README.md (sudoers line, or run the unit as root instead).
+[Unit]
+Description=LEDUP Christmas tree web app (loopback)
+
+[Service]
+ExecStart=/usr/bin/python3 -B %h/LEDUP-Christmas-Tree/linux/bin/tree_app.py --host 127.0.0.1 --port 8772
+Restart=on-failure
+RestartSec=20
+
+[Install]
+WantedBy=default.target

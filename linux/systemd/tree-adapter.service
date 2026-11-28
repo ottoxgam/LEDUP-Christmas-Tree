@@ -1,0 +1,17 @@
+# OPTIONAL system unit (needs root to install): powers the Bluetooth adapter with LE on when it appears, which is all the tool needs.
+# Copy to /etc/systemd/system/, then: sudo systemctl daemon-reload && sudo systemctl enable --now tree-adapter.service
+# `script` supplies the pseudo-terminal btmgmt insists on when it is not started from a terminal.
+# Change hci0 if your adapter has another index (btmgmt info).
+[Unit]
+Description=Bluetooth adapter: LE on and powered, for the Christmas tree remote
+BindsTo=sys-subsystem-bluetooth-devices-hci0.device
+After=sys-subsystem-bluetooth-devices-hci0.device
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/script -qec "/usr/bin/btmgmt le on" /dev/null
+ExecStart=/usr/bin/script -qec "/usr/bin/btmgmt power on" /dev/null
+
+[Install]
+WantedBy=sys-subsystem-bluetooth-devices-hci0.device
