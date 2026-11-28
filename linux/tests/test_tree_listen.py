@@ -37,7 +37,7 @@ def hexdump(data):
 def event(t, adv, n=1):
     """One btmon LE Extended Advertising Report block (laid out as the real log lays it out) carrying `adv` bytes."""
     return ("> HCI Event: LE Meta Event (0x3e) plen 57                #%d [hci0] %.6f\n      LE Extended Advertising Report (0x0d)\n"
-            "        Num reports: 1\n          Address: 7A:44:D9:A9:73:AA (Resolvable)\n          RSSI: -70 dBm (0xba)\n"
+            "        Num reports: 1\n          Address: 00:11:22:33:44:55 (Resolvable)\n          RSSI: -70 dBm (0xba)\n"
             "          Data length: 0x%02x\n%s\n        Flags: 0x1a\n" % (n, t, len(adv), hexdump(adv)))
 
 
@@ -117,7 +117,7 @@ class LayoutTest(Base):
         self.assertEqual(tree_listen._bytes_of("        02 01 1a 1b 03 3a 3a 61 62 63 64 65 66 67 68 69  ....::abcdefghi"), [2, 1, 0x1a, 0x1b, 3, 0x3a, 0x3a, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67, 0x68, 0x69])
         self.assertEqual(tree_listen._bytes_of("        a0 12 38 bd 5e 10 11 12 13 14 15 16 17 18 19     ..8.^.......... "), [0xa0, 0x12, 0x38, 0xbd, 0x5e] + list(range(0x10, 0x1a)))
         self.assertEqual(tree_listen._bytes_of("        a0 12  ab"), [0xa0, 0x12])
-        self.assertIsNone(tree_listen._bytes_of("          Address: 7A:44:D9:A9:73:AA (Resolvable)"))
+        self.assertIsNone(tree_listen._bytes_of("          Address: 00:11:22:33:44:55 (Resolvable)"))
         self.assertIsNone(tree_listen._bytes_of("        Flags: 0x1a"))
 
     def test_a_dump_with_colons_in_the_ascii_is_not_dropped(self):
